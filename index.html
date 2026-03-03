@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Volksia | Manpower Services & Staffing Solutions</title>
+  <meta name="description" content="Volksia provides reliable manpower services, staffing solutions, and workforce outsourcing across India." />
+  <meta name="theme-color" content="#0b1220" />
+
+  <meta property="og:title" content="Volksia | Manpower Services" />
+  <meta property="og:description" content="Reliable staffing, recruitment, and manpower outsourcing across India." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#121b2f;
+      --soft:#182444;
+      --text:#eaf0ff;
+      --muted:#b8c4e6;
+      --brand:#5eead4;
+      --brand2:#60a5fa;
+      --danger:#fb7185;
+      --ok:#34d399;
+      --shadow: 0 12px 35px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1120px;
+      --ring: 0 0 0 4px rgba(94,234,212,.18);
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font);
+      background:
+        radial-gradient(1200px 700px at 12% 10%, rgba(96,165,250,.18), transparent 55%),
+        radial-gradient(900px 650px at 88% 18%, rgba(94,234,212,.14), transparent 55%),
+        radial-gradient(900px 650px at 50% 92%, rgba(251,113,133,.08), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:12px 16px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background:linear-gradient(135deg, rgba(94,234,212,.14), rgba(96,165,250,.12));
+      color:var(--text);
+      cursor:pointer;
+      transition:.2s transform, .2s border-color, .2s background;
+      user-select:none;
+      font-weight:650;
+      letter-spacing:.2px;
+    }
+    .btn:hover{transform:translateY(-1px); border-color:rgba(255,255,255,.22)}
+    .btn:active{transform:translateY(0px)}
+    .btn.primary{
+      border-color:rgba(94,234,212,.32);
+      background:linear-gradient(135deg, rgba(94,234,212,.28), rgba(96,165,250,.18));
+      box-shadow: 0 12px 30px rgba(94,234,212,.07);
+    }
+    .btn.ghost{ background:rgba(255,255,255,.04); }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+      font-size:12.5px;
+    }
+    .dot{width:8px;height:8px;border-radius:99px;background:var(--brand)}
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,.6);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; letter-spacing:.3px;
+    }
+    .logo{
+      width:36px;height:36px;border-radius:12px;
+      background:
+        radial-gradient(18px 18px at 30% 35%, rgba(94,234,212,.9), transparent 60%),
+        radial-gradient(18px 18px at 70% 65%, rgba(96,165,250,.85), transparent 60%),
+        rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+    }
+    nav ul{list-style:none; display:flex; gap:16px; padding:0; margin:0}
+    nav a{
+      color:var(--muted);
+      font-weight:650;
+      font-size:14px;
+      padding:10px 10px;
+      border-radius:999px;
+      transition:.15s background, .15s color;
+    }
+    nav a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+    .nav-right{display:flex; align-items:center; gap:10px}
+    .mobile-toggle{display:none}
+    .hero{ padding:44px 0 22px; }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .hero h1{
+      margin:14px 0 12px;
+      font-size: clamp(28px, 4vw, 50px);
+      line-height:1.08;
+      letter-spacing:-.8px;
+    }
+    .hero p{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size: clamp(14.5px, 1.4vw, 17px);
+      max-width: 60ch;
+    }
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+      overflow:hidden;
+      position:relative;
+    }
+    .hero-card::before{
+      content:"";
+      position:absolute; inset:-40px -40px auto auto;
+      width:220px;height:220px;border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, rgba(94,234,212,.22), transparent 55%),
+                  radial-gradient(circle at 60% 70%, rgba(96,165,250,.18), transparent 55%);
+      filter: blur(2px);
+    }
+    .hero-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+    .stats{
+      display:grid; grid-template-columns: repeat(3, 1fr);
+      gap:12px; margin-top:18px;
+    }
+    .stat{
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: 16px;
+      padding:12px;
+    }
+    .stat b{font-size:18px}
+    .stat span{display:block; color:var(--muted); font-size:12.5px; margin-top:2px}
+    .side{ display:flex; flex-direction:column; gap:12px; }
+    .side .panel{
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      padding:16px;
+    }
+    .panel h3{margin:0 0 8px; font-size:16px}
+    .panel p{margin:0; color:var(--muted); font-size:13.5px}
+    .badge-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .section{padding:28px 0}
+    .section h2{
+      margin:0 0 8px;
+      font-size: clamp(20px, 2.6vw, 32px);
+      letter-spacing:-.4px;
+    }
+    .section .sub{color:var(--muted); margin:0 0 16px; max-width: 72ch}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .card{
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      padding:16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.22);
+      transition:.18s transform, .18s border-color;
+    }
+    .card:hover{transform:translateY(-2px); border-color:rgba(255,255,255,.18)}
+    .card h3{margin:8px 0 6px; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:13.7px}
+    .icon{
+      width:38px;height:38px;border-radius:14px;
+      display:grid; place-items:center;
+      border:1px solid rgba(255,255,255,.10);
+      background: linear-gradient(135deg, rgba(94,234,212,.14), rgba(96,165,250,.10));
+    }
+    .two-col{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      align-items:start;
+    }
+    .list{ display:flex; flex-direction:column; gap:10px; }
+    .li{
+      display:flex; gap:12px;
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 16px;
+      padding:12px;
+    }
+    .li b{display:block}
+    .li small{color:var(--muted)}
+    .searchbar{
+      display:flex; gap:10px; flex-wrap:wrap;
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      padding:12px;
+      border-radius: 18px;
+    }
+    .searchbar input, .searchbar select{
+      flex:1;
+      min-width: 180px;
+      background: rgba(10,16,28,.55);
+      border:1px solid rgba(255,255,255,.10);
+      color:var(--text);
+      border-radius: 14px;
+      padding:12px 12px;
+      outline:none;
+      font-weight:600;
+    }
+    .searchbar input:focus, .searchbar select:focus{box-shadow: var(--ring); border-color: rgba(94,234,212,.35)}
+    .jobs{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:14px;
+    }
+    .job-card{
+      display:flex; justify-content:space-between; gap:10px;
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 18px;
+      padding:14px;
+    }
+    .job-card h4{margin:0 0 3px}
+    .job-card .meta{color:var(--muted); font-size:13px}
+    .job-card .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .tag{
+      font-size:12px;
+      padding:5px 9px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color:var(--muted);
+    }
+    .form{ display:grid; gap:10px; }
+    .form input, .form textarea{
+      width:100%;
+      background: rgba(10,16,28,.55);
+      border:1px solid rgba(255,255,255,.10);
+      color:var(--text);
+      border-radius: 14px;
+      padding:12px 12px;
+      outline:none;
+      font-weight:600;
+      font-family:var(--font);
+    }
+    .form textarea{min-height:110px; resize:vertical}
+    .form input:focus, .form textarea:focus{box-shadow: var(--ring); border-color: rgba(94,234,212,.35)}
+    .notice{
+      border-radius: 16px;
+      padding:12px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .toast{
+      position:fixed; right:16px; bottom:16px; z-index:99;
+      background: rgba(18,27,47,.92);
+      border:1px solid rgba(255,255,255,.14);
+      border-radius: 16px;
+      padding:12px 14px;
+      box-shadow: var(--shadow);
+      color:var(--text);
+      display:none;
+      max-width: 360px;
+    }
+    .toast.show{display:block; animation:pop .2s ease-out}
+    @keyframes pop { from{transform:translateY(6px); opacity:.6} to{transform:translateY(0); opacity:1} }
+    footer{
+      border-top:1px solid rgba(255,255,255,.08);
+      padding:22px 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:14px;
+      align-items:start;
+    }
+    .mini{ display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+    .floating{
+      position:fixed;
+      right:16px;
+      top:50%;
+      transform: translateY(-50%);
+      z-index:80;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .fab{
+      width:50px;height:50px;
+      border-radius: 18px;
+      display:grid; place-items:center;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      box-shadow: var(--shadow);
+      cursor:pointer;
+      transition:.2s transform, .2s border-color;
+    }
+    .fab:hover{transform: translateY(-2px); border-color:rgba(255,255,255,.22)}
+    .fab.primary{background: linear-gradient(135deg, rgba(94,234,212,.20), rgba(96,165,250,.16)); border-color: rgba(94,234,212,.30)}
+    .sr{position:absolute; left:-9999px}
+
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns: 1fr}
+      .grid{grid-template-columns: repeat(2, 1fr)}
+      .jobs{grid-template-columns: 1fr}
+      .footer-grid{grid-template-columns: 1fr}
+      nav ul{gap:10px}
+    }
+    @media (max-width: 720px){
+      nav ul{display:none}
+      .mobile-toggle{display:inline-flex}
+      .grid{grid-template-columns: 1fr}
+      .two-col{grid-template-columns: 1fr}
+      .stats{grid-template-columns: 1fr}
+      .floating{top:auto; bottom:16px; transform:none; flex-direction:row}
+      .fab{width:52px;height:52px;border-radius:20px}
+    }
+    section[data-page]{display:none}
+    section[data-page].active{display:block}
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#/" data-nav="home" aria-label="Volksia Home">
+        <span class="logo" aria-hidden="true"></span>
+        <span>Volksia</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="#/services" data-nav="services">Services</a></li>
+          <li><a href="#/industries" data-nav="industries">Industries</a></li>
+          <li><a href="#/jobs" data-nav="jobs">Jobs</a></li>
+          <li><a href="#/about" data-nav="about">About</a></li>
+          <li><a href="#/contact" data-nav="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <button class="btn ghost mobile-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+        <a class="btn primary" href="#/contact">Get Staff Fast</a>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="wrap" style="display:none; padding-bottom:14px;">
+      <div class="searchbar" style="margin-top:0;">
+        <a class="btn" href="#/services">Services</a>
+        <a class="btn" href="#/industries">Industries</a>
+        <a class="btn" href="#/jobs">Jobs</a>
+        <a class="btn" href="#/about">About</a>
+        <a class="btn primary" href="#/contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="floating" aria-label="Quick actions">
+    <button class="fab primary" id="fabWhatsApp" title="WhatsApp" aria-label="WhatsApp">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M20 11.8a8 8 0 10-15 4.2L4 20l4.1-1A8 8 0 0020 11.8z" stroke="currentColor" stroke-width="1.8" opacity=".9"/>
+        <path d="M9.6 8.9c.2-.4.4-.4.7-.4h.6c.2 0 .5.1.6.4.2.3.7 1.7.8 1.8.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.1.1-.3.3-.1.6.2.3.8 1.2 1.7 1.9 1.2 1 2.2 1.3 2.5 1.4.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.5.7 1.8.9.3.1.4.2.5.4.1.2.1 1-.3 1.8-.4.8-1.8 1.4-2.5 1.5-.6.1-1.4.2-3.2-.5-2.2-.9-3.6-3-4-3.5-.3-.4-1.3-1.8-1.3-3.3s.8-2.4 1.1-2.7z" fill="currentColor" opacity=".9"/>
+      </svg>
+    </button>
+    <button class="fab" id="fabCall" title="Call" aria-label="Call">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M7.5 3.5h-2A2.5 2.5 0 003 6c0 8.3 6.7 15 15 15a2.5 2.5 0 002.5-2.5v-2a1.8 1.8 0 00-1.4-1.7l-2.7-.6a1.8 1.8 0 00-1.8.7l-.8 1.1a12.7 12.7 0 01-5.8-5.8l1.1-.8a1.8 1.8 0 00.7-1.8L9.2 4.9A1.8 1.8 0 007.5 3.5z" stroke="currentColor" stroke-width="1.8" opacity=".9"/>
+      </svg>
+    </button>
+    <button class="fab" id="fabTop" title="Top" aria-label="Scroll to top">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 5l-7 7m7-7l7 7M12 5v14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+      </svg>
+    </button>
+  </div>
+
+  <main class="wrap">
+    <section class="hero active" data-page="home">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <span class="pill"><span class="dot"></span> Verified manpower • Fast deployment • Pan-India coverage</span>
+          <h1>Volksia Manpower Services for fast, reliable staffing across India.</h1>
+          <p>
+            We help businesses hire and deploy the right workforce—skilled, semi-skilled, and unskilled—across industries.
+            From sourcing to onboarding and support, Volksia makes hiring simple.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="#/contact">Request Manpower</a>
+            <a class="btn" href="#/jobs">Apply for Jobs</a>
+            <button class="btn ghost" id="btnDownloadCompanyProfile">Download Company Profile</button>
+          </div>
+
+          <div class="stats" aria-label="Company highlights">
+            <div class="stat"><b>48–72h</b><span>Typical deployment</span></div>
+            <div class="stat"><b>All India</b><span>Service coverage</span></div>
+            <div class="stat"><b>24×7</b><span>Support & replacements</span></div>
+          </div>
+        </div>
+
+        <div class="side">
+          <div class="panel">
+            <h3>Hire the right people—quickly</h3>
+            <p>Tell us your requirement. We shortlist, verify, and deploy with clear documentation.</p>
+            <div class="badge-row">
+              <span class="pill">Bulk hiring</span>
+              <span class="pill">Fast deployment</span>
+              <span class="pill">Replacement support</span>
+              <span class="pill">Outsourcing</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>For candidates</h3>
+            <p>Search openings, apply in 1 click, and get updates on WhatsApp.</p>
+            <div class="hero-actions" style="margin-top:12px">
+              <a class="btn primary" href="#/jobs">Browse Jobs</a>
+              <button class="btn" id="btnWhatsAppJobs">WhatsApp Us</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-page="services">
+      <h2>Services</h2>
+      <p class="sub">End-to-end staffing and manpower solutions designed for speed, quality, and pan-India support.</p>
+
+      <div class="grid">
+        <div class="card"><div class="icon">👷</div><h3>Manpower Supply</h3><p>Skilled & general workforce for short-term and long-term requirements.</p></div>
+        <div class="card"><div class="icon">🧾</div><h3>Workforce Outsourcing</h3><p>We handle sourcing, onboarding, coordination, and replacement support.</p></div>
+        <div class="card"><div class="icon">🧠</div><h3>Recruitment & Hiring</h3><p>Role-based sourcing, screening, interview coordination, joining support.</p></div>
+        <div class="card"><div class="icon">📦</div><h3>Bulk Hiring</h3><p>Ramp teams quickly for seasonal demand and high-volume operations.</p></div>
+        <div class="card"><div class="icon">🏨</div><h3>Hospitality Staffing</h3><p>Stewards, housekeeping, kitchen helpers, catering support (role dependent).</p></div>
+        <div class="card"><div class="icon">🧹</div><h3>Facilities Staffing</h3><p>Office support, pantry staff, housekeeping and cleaning teams.</p></div>
+      </div>
+    </section>
+
+    <section class="section" data-page="industries">
+      <h2>Industries we serve</h2>
+      <p class="sub">Flexible staffing tailored to your operation.</p>
+
+      <div class="grid">
+        <div class="card"><div class="icon">🏭</div><h3>Manufacturing</h3><p>Production helpers, operators, supervisors (role dependent).</p></div>
+        <div class="card"><div class="icon">🏗️</div><h3>Construction</h3><p>Masons, helpers, electricians, plumbers, site support teams.</p></div>
+        <div class="card"><div class="icon">🚚</div><h3>Logistics & Warehouse</h3><p>Loaders, pickers/packers, dispatch support, inventory assistants.</p></div>
+        <div class="card"><div class="icon">🏨</div><h3>Hospitality</h3><p>Kitchen helpers, housekeeping, stewards, hotel support staff.</p></div>
+        <div class="card"><div class="icon">🛍️</div><h3>Retail</h3><p>Promoters, store staff, billing support, merchandisers.</p></div>
+        <div class="card"><div class="icon">🏢</div><h3>Office & Facilities</h3><p>Cleaning, pantry, admin support, reception staff.</p></div>
+      </div>
+    </section>
+
+    <section class="section" data-page="jobs">
+      <h2>Jobs</h2>
+      <p class="sub">Browse openings and apply instantly. You can add more jobs in “Post a Job”.</p>
+
+      <div class="searchbar" role="search">
+        <input id="jobQuery" placeholder="Search roles (e.g., helper, steward, driver)" />
+        <select id="jobLocation">
+          <option value="">All locations</option>
+          <option>Kerala</option>
+          <option>Tamil Nadu</option>
+          <option>Karnataka</option>
+          <option>Maharashtra</option>
+          <option>All India</option>
+        </select>
+        <select id="jobType">
+          <option value="">All types</option>
+          <option>Full-time</option>
+          <option>Contract</option>
+          <option>Daily wage</option>
+        </select>
+        <button class="btn primary" id="jobSearchBtn">Search</button>
+        <button class="btn" id="jobResetBtn">Reset</button>
+      </div>
+
+      <div class="jobs" style="margin-top:14px">
+        <div class="card">
+          <h3>Openings</h3>
+          <div id="jobList" style="display:grid; gap:10px; margin-top:10px;"></div>
+        </div>
+
+        <div class="card">
+          <h3>Post a Job (Admin-lite)</h3>
+          <p class="sub" style="margin-top:6px">Adds jobs to your browser storage (LocalStorage). Replace with backend later.</p>
+
+          <form class="form" id="postJobForm">
+            <input id="pjTitle" required placeholder="Job title (e.g., Steward / Helper)" />
+            <input id="pjLocation" required placeholder="Location (e.g., Palakkad / Kerala)" />
+            <input id="pjSalary" placeholder="Salary (e.g., ₹18,000 - ₹24,000)" />
+            <select id="pjType" required>
+              <option value="" disabled selected>Job type</option>
+              <option>Full-time</option>
+              <option>Contract</option>
+              <option>Daily wage</option>
+            </select>
+            <textarea id="pjDesc" required placeholder="Short description / requirements"></textarea>
+            <button class="btn primary" type="submit">Publish Job</button>
+            <button class="btn ghost" type="button" id="clearJobsBtn">Clear All Posted Jobs</button>
+          </form>
+
+          <div class="notice" style="margin-top:12px">
+            Want real admin login + database? Use Firebase / Supabase later.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-page="about">
+      <h2>About Volksia</h2>
+      <p class="sub">
+        Volksia is a manpower and staffing company based in Palakkad, providing services across India.
+        We focus on fast hiring, transparent communication, and dependable support after deployment.
+      </p>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Why clients choose us</h3>
+          <div class="list" style="margin-top:10px">
+            <div class="li"><div class="icon">⚡</div><div><b>Speed</b><small>Quick shortlisting & deployment (role/location dependent)</small></div></div>
+            <div class="li"><div class="icon">✅</div><div><b>Reliability</b><small>Clear documentation and coordinated workforce support</small></div></div>
+            <div class="li"><div class="icon">📍</div><div><b>All India</b><small>Candidate sourcing across multiple regions</small></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Get in touch</h3>
+          <p class="sub" style="margin-top:6px">
+            Share role, count, location, joining date — we’ll respond fast.
+          </p>
+          <button class="btn primary" onclick="location.hash='#/contact'">Request a Callback</button>
+          <div class="notice" style="margin-top:12px">
+            WhatsApp us for quickest response.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-page="contact">
+      <h2>Contact</h2>
+      <p class="sub">Tell us what you need. We’ll reply via WhatsApp/email.</p>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Send a message</h3>
+          <form class="form" id="contactForm">
+            <input id="cName" required placeholder="Your name" />
+            <input id="cPhone" required placeholder="Phone / WhatsApp" />
+            <input id="cEmail" type="email" required placeholder="Email" />
+            <select id="cPurpose" required>
+              <option value="" disabled selected>I am looking for…</option>
+              <option>Manpower for my company</option>
+              <option>A job (candidate)</option>
+              <option>Partnership / Vendor</option>
+              <option>Other</option>
+            </select>
+            <textarea id="cMsg" required placeholder="Message (role, count, location, timeline, etc.)"></textarea>
+            <button class="btn primary" type="submit">Submit</button>
+            <button class="btn" type="button" id="contactWhatsAppBtn">Send on WhatsApp</button>
+          </form>
+
+          <div class="notice" style="margin-top:12px">
+            Email sending works after you add EmailJS keys (optional). WhatsApp button works now.
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Company details</h3>
+
+          <div class="list" style="margin-top:10px">
+            <div class="li">
+              <div class="icon">📞</div>
+              <div><b>Phone</b><small><a id="phoneLink" href="tel:+919446637457">+91 94466 37457</a></small></div>
+            </div>
+            <div class="li">
+              <div class="icon">💬</div>
+              <div><b>WhatsApp</b><small><a id="waLink" href="#">Chat on WhatsApp</a></small></div>
+            </div>
+            <div class="li">
+              <div class="icon">✉️</div>
+              <div><b>Email</b><small><a id="mailLink" href="mailto:volksiacateringservice@gmail.com">volksiacateringservice@gmail.com</a></small></div>
+            </div>
+            <div class="li">
+              <div class="icon">📍</div>
+              <div><b>Office</b><small id="addrText">Palakkad, Kerala (All India Service)</small></div>
+            </div>
+          </div>
+
+          <div class="mini">
+            <button class="btn" id="copyDetailsBtn">Copy Contact Details</button>
+            <button class="btn ghost" id="openMapBtn">Open in Google Maps</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <div class="brand">
+          <span class="logo" aria-hidden="true"></span>
+          <span>Volksia</span>
+        </div>
+        <div class="mini">
+          <span class="pill">Manpower</span>
+          <span class="pill">Recruitment</span>
+          <span class="pill">Outsourcing</span>
+          <span class="pill">All India</span>
+        </div>
+        <p style="margin-top:10px">© <span id="year"></span> Volksia. All rights reserved.</p>
+      </div>
+      <div>
+        <p style="margin:0 0 8px; font-weight:700; color:var(--text)">Quick Links</p>
+        <div class="mini">
+          <a class="btn" href="#/services">Services</a>
+          <a class="btn" href="#/jobs">Jobs</a>
+          <a class="btn primary" href="#/contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const pages = Array.from(document.querySelectorAll("section[data-page]"));
+    const setActive = (name) => {
+      pages.forEach(p => p.classList.toggle("active", p.dataset.page === name));
+      window.scrollTo({top:0, behavior:"smooth"});
+    };
+    const route = () => {
+      const hash = location.hash.replace("#/", "") || "home";
+      const match = pages.find(p => p.dataset.page === hash);
+      setActive(match ? hash : "home");
+    };
+    window.addEventListener("hashchange", route);
+    route();
+
+    const mobileBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    mobileBtn?.addEventListener("click", () => {
+      const open = mobileMenu.style.display !== "none";
+      mobileMenu.style.display = open ? "none" : "block";
+      mobileBtn.setAttribute("aria-expanded", String(!open));
+    });
+
+    const toastEl = document.getElementById("toast");
+    const toast = (msg, ok=true) => {
+      toastEl.textContent = msg;
+      toastEl.style.borderColor = ok ? "rgba(52,211,153,.35)" : "rgba(251,113,133,.35)";
+      toastEl.classList.add("show");
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => toastEl.classList.remove("show"), 2800);
+    };
+
+    const COMPANY = {
+      name: "Volksia",
+      phone: "+919446637457",
+      email: "volksiacateringservice@gmail.com",
+      whatsapp: "919446637457",
+      address: "Palakkad, Kerala (All India Service)",
+      mapsQuery: "Volksia Palakkad",
+    };
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const waBase = `https://wa.me/${COMPANY.whatsapp}`;
+    const phoneLink = document.getElementById("phoneLink");
+    const mailLink  = document.getElementById("mailLink");
+    const addrText  = document.getElementById("addrText");
+    const waLink    = document.getElementById("waLink");
+
+    if (phoneLink) { phoneLink.textContent = COMPANY.phone; phoneLink.href = `tel:${COMPANY.phone}`; }
+    if (mailLink)  { mailLink.textContent = COMPANY.email;  mailLink.href  = `mailto:${COMPANY.email}`; }
+    if (addrText)  { addrText.textContent = COMPANY.address; }
+    if (waLink)    { waLink.href = waBase; }
+
+    document.getElementById("fabWhatsApp").addEventListener("click", () => {
+      window.open(`${waBase}?text=${encodeURIComponent("Hi Volksia! I want manpower / staffing support.")}`, "_blank");
+    });
+    document.getElementById("fabCall").addEventListener("click", () => { location.href = `tel:${COMPANY.phone}`; });
+    document.getElementById("fabTop").addEventListener("click", () => { window.scrollTo({top:0, behavior:"smooth"}); });
+
+    document.getElementById("btnWhatsAppJobs")?.addEventListener("click", () => {
+      window.open(`${waBase}?text=${encodeURIComponent("Hi Volksia! I want to apply for jobs. Please share openings.")}`, "_blank");
+    });
+
+    // Jobs
+    const seedJobs = [
+      { id: crypto.randomUUID(), title:"Steward / Catering Support", location:"Kerala", type:"Contract", salary:"₹15,000 - ₹22,000", desc:"Catering/event support staff. Grooming & punctuality required.", tags:["Hospitality","Immediate Join"] },
+      { id: crypto.randomUUID(), title:"Warehouse Picker / Packer", location:"All India", type:"Contract", salary:"₹16,000 - ₹24,000", desc:"Picking, packing, scanning. Basic fitness required.", tags:["Logistics","Fast Hiring"] },
+      { id: crypto.randomUUID(), title:"Helper / General Worker", location:"All India", type:"Daily wage", salary:"₹600 - ₹900 / day", desc:"Site & factory helpers. Multiple openings available.", tags:["General","Bulk Hiring"] }
+    ];
+
+    const LS_KEY = "volksia_jobs_v1";
+    const loadJobs = () => {
+      const raw = localStorage.getItem(LS_KEY);
+      if(!raw){ localStorage.setItem(LS_KEY, JSON.stringify(seedJobs)); return [...seedJobs]; }
+      try { return JSON.parse(raw) || []; } catch { return []; }
+    };
+    const saveJobs = (jobs) => localStorage.setItem(LS_KEY, JSON.stringify(jobs));
+    let jobs = loadJobs();
+
+    const jobList = document.getElementById("jobList");
+    const renderJobs = (items) => {
+      jobList.innerHTML = "";
+      if(!items.length){
+        jobList.innerHTML = `<div class="notice">No jobs found. Try changing the filters.</div>`;
+        return;
+      }
+      items.forEach(j => {
+        const el = document.createElement("div");
+        el.className = "job-card";
+        el.innerHTML = `
+          <div>
+            <h4>${escapeHtml(j.title)}</h4>
+            <div class="meta">${escapeHtml(j.location)} • ${escapeHtml(j.type)} • ${escapeHtml(j.salary || "Salary: Negotiable")}</div>
+            <div class="job-card tags">
+              ${(j.tags||[]).map(t=>`<span class="tag">${escapeHtml(t)}</span>`).join("")}
+            </div>
+            <div class="meta" style="margin-top:10px">${escapeHtml(j.desc)}</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px; min-width:140px; align-items:flex-end">
+            <button class="btn primary" data-apply="${j.id}">Apply</button>
+            <button class="btn" data-share="${j.id}">Share</button>
+          </div>
+        `;
+        jobList.appendChild(el);
+      });
+
+      jobList.querySelectorAll("[data-apply]").forEach(btn=>{
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-apply");
+          const job = jobs.find(x=>x.id===id);
+          const msg = `Hi Volksia! I want to apply for: ${job.title} (${job.location}, ${job.type}). My name is: ___, Phone: ___`;
+          window.open(`${waBase}?text=${encodeURIComponent(msg)}`, "_blank");
+        });
+      });
+
+      jobList.querySelectorAll("[data-share]").forEach(btn=>{
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-share");
+          const job = jobs.find(x=>x.id===id);
+          const text = `${job.title} • ${job.location} • ${job.type}\n${job.salary || ""}\n\n${job.desc}\n\nApply: ${location.origin}${location.pathname}#/jobs`;
+          try{ await navigator.share({ title: job.title, text }); }
+          catch{ await navigator.clipboard.writeText(text); toast("Job details copied. Paste anywhere to share."); }
+        });
+      });
+    };
+
+    const applyFilters = () => {
+      const q = (document.getElementById("jobQuery").value || "").toLowerCase().trim();
+      const loc = document.getElementById("jobLocation").value;
+      const type = document.getElementById("jobType").value;
+
+      const filtered = jobs.filter(j=>{
+        const okQ = !q || (j.title + " " + j.desc + " " + (j.tags||[]).join(" ")).toLowerCase().includes(q);
+        const okL = !loc || j.location === loc;
+        const okT = !type || j.type === type;
+        return okQ && okL && okT;
+      });
+      renderJobs(filtered);
+    };
+
+    document.getElementById("jobSearchBtn").addEventListener("click", applyFilters);
+    document.getElementById("jobResetBtn").addEventListener("click", () => {
+      document.getElementById("jobQuery").value = "";
+      document.getElementById("jobLocation").value = "";
+      document.getElementById("jobType").value = "";
+      renderJobs(jobs);
+    });
+
+    renderJobs(jobs);
+
+    document.getElementById("postJobForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const job = {
+        id: crypto.randomUUID(),
+        title: document.getElementById("pjTitle").value.trim(),
+        location: document.getElementById("pjLocation").value.trim(),
+        salary: document.getElementById("pjSalary").value.trim(),
+        type: document.getElementById("pjType").value,
+        desc: document.getElementById("pjDesc").value.trim(),
+        tags: ["New"]
+      };
+      if(!job.title || !job.location || !job.type || !job.desc){ toast("Please fill all required fields.", false); return; }
+      jobs = [job, ...jobs];
+      saveJobs(jobs);
+      e.target.reset();
+      toast("Job published.");
+      renderJobs(jobs);
+    });
+
+    document.getElementById("clearJobsBtn").addEventListener("click", () => {
+      if(confirm("Clear ALL posted jobs from this browser?")){
+        localStorage.removeItem(LS_KEY);
+        jobs = loadJobs();
+        toast("Jobs reset to default.");
+        renderJobs(jobs);
+      }
+    });
+
+    // Contact
+    const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";
+    const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
+    const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
+    function emailjsReady(){ return typeof emailjs !== "undefined" && EMAILJS_PUBLIC_KEY !== "YOUR_PUBLIC_KEY"; }
+    if (typeof emailjs !== "undefined") { try { emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); } catch {} }
+
+    document.getElementById("contactForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        from_name: document.getElementById("cName").value.trim(),
+        phone: document.getElementById("cPhone").value.trim(),
+        from_email: document.getElementById("cEmail").value.trim(),
+        purpose: document.getElementById("cPurpose").value,
+        message: document.getElementById("cMsg").value.trim(),
+      };
+      if(!payload.from_name || !payload.phone || !payload.from_email || !payload.purpose || !payload.message){
+        toast("Please fill all fields.", false); return;
+      }
+      if(!emailjsReady()){
+        const subject = encodeURIComponent(`New enquiry for ${COMPANY.name} (${payload.purpose})`);
+        const body = encodeURIComponent(
+          `Name: ${payload.from_name}\nPhone: ${payload.phone}\nEmail: ${payload.from_email}\nPurpose: ${payload.purpose}\n\nMessage:\n${payload.message}`
+        );
+        location.href = `mailto:${COMPANY.email}?subject=${subject}&body=${body}`;
+        toast("Opening your email app…");
+        return;
+      }
+      try{
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, payload);
+        e.target.reset();
+        toast("Message sent successfully!");
+      }catch(err){
+        console.error(err);
+        toast("Failed to send. Try WhatsApp.", false);
+      }
+    });
+
+    document.getElementById("contactWhatsAppBtn").addEventListener("click", () => {
+      const name = document.getElementById("cName").value.trim() || "—";
+      const phone = document.getElementById("cPhone").value.trim() || "—";
+      const email = document.getElementById("cEmail").value.trim() || "—";
+      const purpose = document.getElementById("cPurpose").value || "—";
+      const msg = document.getElementById("cMsg").value.trim() || "—";
+      const text = `Hi Volksia!\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nPurpose: ${purpose}\n\nMessage:\n${msg}`;
+      window.open(`${waBase}?text=${encodeURIComponent(text)}`, "_blank");
+    });
+
+    document.getElementById("copyDetailsBtn").addEventListener("click", async () => {
+      const text = `${COMPANY.name}\nPhone: ${COMPANY.phone}\nWhatsApp: +${COMPANY.whatsapp}\nEmail: ${COMPANY.email}\nAddress: ${COMPANY.address}`;
+      try{ await navigator.clipboard.writeText(text); toast("Copied contact details."); }
+      catch{ toast("Copy failed. Your browser blocked clipboard access.", false); }
+    });
+
+    document.getElementById("openMapBtn").addEventListener("click", () => {
+      const q = encodeURIComponent(COMPANY.mapsQuery || COMPANY.address || COMPANY.name);
+      window.open(`https://www.google.com/maps/search/?api=1&query=${q}`, "_blank");
+    });
+
+    document.getElementById("btnDownloadCompanyProfile").addEventListener("click", () => {
+      const content =
+`Volksia – Manpower Services (All India)
+--------------------------------------
+• Manpower Supply
+• Workforce Outsourcing
+• Recruitment & Hiring
+• Bulk Hiring
+• Hospitality & Facilities Staffing
+
+Contact:
+Phone: ${COMPANY.phone}
+WhatsApp: +${COMPANY.whatsapp}
+Email: ${COMPANY.email}
+Office: ${COMPANY.address}
+`;
+      const blob = new Blob([content], {type:"text/plain"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Volksia-Company-Profile.txt";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast("Downloaded company profile.");
+    });
+
+    function escapeHtml(str){
+      return String(str ?? "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+  </script>
+</body>
+</html>
